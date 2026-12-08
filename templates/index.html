@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DigitVision AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<div class="app">
+
+  <!-- ===== Боковая панель ===== -->
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-mark" aria-hidden="true"></span>DigitVision AI</div>
+    <nav class="nav" aria-label="Разделы">
+      <a href="#dashboard" data-page="dashboard"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Dashboard</a>
+      <a href="#collection" data-page="collection"><svg viewBox="0 0 24 24"><path d="M3 8a2 2 0 0 1 2-2h2l1.5-2h7L17 6h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.5"/></svg>Data Collection</a>
+      <a href="#dataset" data-page="dataset"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6M4 11.5v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg>Dataset</a>
+      <a href="#training" data-page="training"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>Model Training</a>
+      <a href="#recognition" data-page="recognition"><svg viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Live Recognition</a>
+      <a href="#settings" data-page="settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Settings</a>
+    </nav>
+    <div class="side-model"><span id="side-dot" class="dot"></span><span id="side-model">Проверяю модель…</span></div>
+  </aside>
+
+  <main class="content">
+
+    <!-- ===== Dashboard ===== -->
+    <section class="page" id="page-dashboard">
+      <header class="page-head">
+        <div><h1>DigitVision AI</h1><p class="sub">Распознавание рукописных цифр 0–9 нейросетью, обученной на ваших фотографиях</p></div>
+        <div class="actions">
+          <a class="btn" href="#dataset">Загрузить файлы</a>
+          <a class="btn" href="#collection">Снять на камеру</a>
+          <a class="btn" href="#training">Обучить модель</a>
+          <a class="btn primary" href="#recognition">Распознавать</a>
+        </div>
+      </header>
+      <div class="stats">
+        <div class="card stat"><span class="stat-label">Изображений в датасете</span><b id="d-total">—</b><span class="hint" id="d-total-hint">&nbsp;</span></div>
+        <div class="card stat"><span class="stat-label">Классов</span><b>10</b><span class="hint">цифры от 0 до 9</span></div>
+        <div class="card stat"><span class="stat-label">Статус датасета</span><b id="d-dataset" class="stat-text">—</b><span class="hint" id="d-dataset-hint">&nbsp;</span></div>
+        <div class="card stat"><span class="stat-label">Статус модели</span><b id="d-model" class="stat-text">—</b><span class="hint" id="d-model-hint">&nbsp;</span></div>
+        <div class="card stat"><span class="stat-label">Test Accuracy</span><b id="d-acc">—</b><span class="hint" id="d-acc-hint">&nbsp;</span></div>
+      </div>
+      <div class="grid-2">
+        <div class="card"><h2>Изображений в каждом классе</h2><div class="chart-box"><canvas id="d-chart"></canvas></div></div>
+        <div class="card"><h2>Последние действия</h2><ul class="activity" id="d-activity"><li class="muted">Загрузка…</li></ul></div>
+      </div>
+    </section>
+
+    <!-- ===== Data Collection ===== -->
+    <section class="page" id="page-collection">
+      <header class="page-head"><div><h1>Data Collection</h1><p class="sub">Фотографируйте цифры, написанные на бумаге, — каждое фото попадёт в папку своего класса</p></div></header>
+      <div class="grid-cam">
+        <div class="card">
+          <div class="cam-frame" id="c-frame">
+            <video id="c-video" playsinline muted></video>
+            <div class="roi" id="c-roi" hidden></div>
+            <div class="cam-ph" id="c-ph"><p>Камера выключена</p><button class="btn primary" id="c-start">Включить камеру</button></div>
+            <div class="saved" id="c-saved" aria-live="polite"></div>
+          </div>
+          <div class="row">
+            <button class="btn primary" id="c-capture" disabled>Capture Image <kbd>Space</kbd></button>
+            <button class="btn" id="c-auto" disabled aria-pressed="false">Auto Capture: выкл</button>
+            <button class="btn ghost" id="c-stop" disabled>Выключить камеру</button>
+          </div>
+          <p class="hint">Держите цифру внутри рамки. Пишите крупно, тёмным маркером на светлой бумаге. Меняйте почерк, наклон, освещение, фон и расстояние до камеры.</p>
+        </div>
+        <div class="card">
+          <h2>Какую цифру снимаете?</h2>
+          <div class="digit-grid" id="c-digits" role="group" aria-label="Выбор цифры"></div>
+          <p class="hint">Клавиши 0–9 выбирают цифру, Space делает снимок.</p>
+          <div class="field"><label for="c-interval">Интервал Auto Capture</label>
+            <select id="c-interval"><option value="500">0,5 с</option><option value="1000">1 с</option><option value="2000">2 с</option><option value="3000">3 с</option></select></div>
+          <div class="counter"><b id="c-count">0</b><span>фото цифры <b id="c-label">0</b></span></div>
+          <p class="hint" id="c-total">Всего в датасете: —</p>
+          <h2>Последнее фото</h2>
+          <div class="last"><img id="c-last" alt="Последнее сохранённое фото" hidden><span id="c-last-empty" class="muted">Пока нет снимков в этой сессии</span></div>
+          <button class="btn danger" id="c-delete" disabled>Удалить последнее</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Dataset ===== -->
+    <section class="page" id="page-dataset">
+      <header class="page-head"><div><h1>Dataset</h1><p class="sub">Все данные читаются из папок data/0 … data/9. Датасет можно собрать на камеру или загрузить из готовых файлов</p></div></header>
+      <div class="card" id="ds-import">
+        <h2>Загрузить готовые файлы с цифрами</h2>
+        <p class="muted">Фотографировать не обязательно. Файлы будут скопированы в data/0 … data/9 и обработаны тем же pipeline, что и снимки с камеры.</p>
+        <div class="field"><label for="im-mode">Как определить цифру</label><select id="im-mode"></select></div>
+        <div class="row">
+          <button class="btn primary" id="im-files">Выбрать файлы</button>
+          <button class="btn" id="im-folder">Выбрать папку</button>
+          <button class="btn" id="im-zip">Выбрать ZIP-архив</button>
+        </div>
+        <input type="file" id="im-files-input" accept="image/*" multiple hidden>
+        <input type="file" id="im-folder-input" webkitdirectory multiple hidden>
+        <input type="file" id="im-zip-input" accept=".zip,application/zip" multiple hidden>
+        <div class="progress" id="im-progress" hidden><div class="progress-bar" id="im-bar"></div></div>
+        <div class="notice" id="im-result" hidden></div>
+        <p class="hint">Автоматический режим понимает папки <b>0–9</b> (например, <code>digits/7/img1.png</code>) и имена файлов вида <code>7_001.png</code>, <code>7-a.jpg</code>, <code>7.png</code>. Если у вас все файлы одной цифры лежат вместе — выберите «Все файлы — цифра N». Форматы: JPG, PNG, BMP, GIF, WEBP, TIFF. Очень большие наборы (тысячи файлов) удобнее загрузить командой <code>python import_dataset.py "папка"</code> — см. README.</p>
+      </div>
+      <div class="stats stats-3">
+        <div class="card stat"><span class="stat-label">Всего изображений</span><b id="ds-total">—</b></div>
+        <div class="card stat"><span class="stat-label">Размер датасета</span><b id="ds-size">—</b></div>
+        <div class="card stat"><span class="stat-label">Баланс классов</span><b id="ds-balance" class="stat-text">—</b><span class="hint" id="ds-balance-hint">&nbsp;</span></div>
+      </div>
+      <div class="grid-2">
+        <div class="card"><h2>Распределение по классам</h2><div class="chart-box"><canvas id="ds-chart"></canvas></div></div>
+        <div class="card"><h2>Готовность к обучению</h2><div id="ds-ready"></div></div>
+      </div>
+      <div class="card">
+        <div class="row between"><h2>Фотографии</h2><div class="tabs" id="ds-tabs" role="tablist"></div></div>
+        <div class="thumbs" id="ds-grid"></div>
+        <p class="muted center" id="ds-empty" hidden>В этом классе пока нет фотографий. <a href="#collection">Перейти к Data Collection</a></p>
+        <div class="center"><button class="btn" id="ds-more" hidden>Показать ещё</button></div>
+      </div>
+    </section>
+
+    <!-- ===== Model Training ===== -->
+    <section class="page" id="page-training">
+      <header class="page-head"><div><h1>Model Training</h1><p class="sub">CNN обучается с нуля только на вашем датасете, в фоновом потоке</p></div></header>
+      <div class="grid-train">
+        <div class="card">
+          <h2>Настройки обучения</h2>
+          <div class="field"><label for="t-epochs">Epochs</label><input type="number" id="t-epochs" min="1" max="200" value="30"></div>
+          <div class="field"><label for="t-batch">Batch Size</label><input type="number" id="t-batch" min="4" max="256" value="16"></div>
+          <div class="field"><label for="t-split">Train / Validation Split: <b id="t-split-val">80 / 20</b></label><input type="range" id="t-split" min="0.1" max="0.4" step="0.05" value="0.2"></div>
+          <p class="hint">Ещё 15% фото откладывается в тестовую выборку и в обучении не участвует.</p>
+          <div id="t-ready" class="notice" hidden></div>
+          <div class="row"><button class="btn primary" id="t-start">Start Training</button><button class="btn danger" id="t-stop" disabled>Stop Training</button></div>
+        </div>
+        <div class="card">
+          <div class="row between"><h2>Ход обучения</h2><span class="pill" id="t-status">Не запущено</span></div>
+          <div class="progress"><div class="progress-bar" id="t-bar"></div></div>
+          <div class="mini-stats">
+            <div><span>Эпоха</span><b id="t-epoch">0 / 0</b></div>
+            <div><span>Время</span><b id="t-time">0:00</b></div>
+            <div><span>Прогресс</span><b id="t-percent">0%</b></div>
+          </div>
+          <p class="muted" id="t-message">Обучение ещё не запускалось</p>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="card"><h2>Accuracy</h2><div class="chart-box"><canvas id="t-chart-acc"></canvas></div></div>
+        <div class="card"><h2>Loss</h2><div class="chart-box"><canvas id="t-chart-loss"></canvas></div></div>
+      </div>
+
+      <div id="t-results" hidden>
+        <div class="stats stats-4">
+          <div class="card stat"><span class="stat-label">Test Accuracy</span><b id="t-m-acc">—</b></div>
+          <div class="card stat"><span class="stat-label">Precision (macro)</span><b id="t-m-prec">—</b></div>
+          <div class="card stat"><span class="stat-label">Recall (macro)</span><b id="t-m-rec">—</b></div>
+          <div class="card stat"><span class="stat-label">F1-score (macro)</span><b id="t-m-f1">—</b></div>
+        </div>
+        <div class="card"><div class="row between"><h2>Итог</h2><span class="pill" id="t-verdict"></span></div>
+          <p class="muted" id="t-samples"></p><ul class="notes" id="t-notes"></ul></div>
+        <div class="grid-2">
+          <div class="card"><h2>Confusion Matrix</h2><p class="hint">Строки — настоящая цифра, столбцы — что предсказала модель.</p><div class="table-wrap" id="t-cm"></div></div>
+          <div class="card"><h2>Отчёт по классам</h2><div class="table-wrap" id="t-report"></div></div>
+        </div>
+        <details class="card"><summary>Архитектура CNN</summary><pre class="arch" id="t-arch"></pre></details>
+      </div>
+    </section>
+
+    <!-- ===== Live Recognition ===== -->
+    <section class="page" id="page-recognition">
+      <header class="page-head"><div><h1>Live Recognition</h1><p class="sub">Покажите камере цифру внутри рамки</p></div><span class="pill" id="r-model-pill">Модель: проверяю…</span></header>
+      <div class="notice warn" id="r-nomodel" hidden></div>
+      <div class="grid-cam">
+        <div class="card">
+          <div class="cam-frame" id="r-frame">
+            <video id="r-video" playsinline muted></video>
+            <div class="roi" id="r-roi" hidden></div>
+            <div class="cam-ph" id="r-ph"><p>Камера выключена</p><button class="btn primary" id="r-start">Включить камеру</button></div>
+          </div>
+          <div class="row"><button class="btn ghost" id="r-stop" disabled>Выключить камеру</button></div>
+        </div>
+        <div class="card">
+          <div class="result" id="r-result" data-state="idle">
+            <div class="big-digit" id="r-digit">–</div>
+            <div class="result-side"><b id="r-conf">—</b><span id="r-message">Включите камеру</span></div>
+          </div>
+          <div class="field"><label for="r-threshold">Confidence Threshold: <b id="r-threshold-val">70%</b></label><input type="range" id="r-threshold" min="0.3" max="0.99" step="0.01" value="0.7"></div>
+          <h2>Вероятности</h2>
+          <div class="chart-box small"><canvas id="r-chart"></canvas></div>
+          <h2>Что видит нейросеть</h2>
+          <div class="processed"><img id="r-processed" alt="Обработанное изображение 28x28" hidden><span class="muted" id="r-processed-empty">Появится после первого кадра</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Settings ===== -->
+    <section class="page" id="page-settings">
+      <header class="page-head"><div><h1>Settings</h1><p class="sub">Настройки сохраняются в results/settings.json</p></div></header>
+      <div class="grid-2">
+        <div class="card">
+          <h2>Параметры</h2>
+          <div class="field"><label for="s-threshold">Confidence Threshold по умолчанию</label><input type="number" id="s-threshold" min="0.3" max="0.99" step="0.01"></div>
+          <div class="field"><label for="s-smooth">Стабилизация: усреднять кадров</label><input type="number" id="s-smooth" min="1" max="15"></div>
+          <div class="field"><label for="s-interval">Пауза между кадрами распознавания, мс</label><input type="number" id="s-interval" min="100" max="2000" step="50"></div>
+          <div class="field"><label for="s-auto">Интервал Auto Capture, мс</label><input type="number" id="s-auto" min="300" max="5000" step="100"></div>
+          <div class="field"><label for="s-epochs">Epochs по умолчанию</label><input type="number" id="s-epochs" min="1" max="200"></div>
+          <div class="field"><label for="s-batch">Batch Size по умолчанию</label><input type="number" id="s-batch" min="4" max="256"></div>
+          <div class="field"><label for="s-split">Validation Split по умолчанию</label><input type="number" id="s-split" min="0.1" max="0.4" step="0.05"></div>
+          <button class="btn primary" id="s-save">Save settings</button>
+        </div>
+        <div class="card">
+          <h2>Модель и окружение</h2>
+          <dl class="kv" id="s-info"></dl>
+          <button class="btn danger" id="s-delete">Удалить обученную модель</button>
+          <p class="hint">Удаляются файл модели и результаты обучения. Фотографии датасета остаются.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+<div id="toasts" aria-live="polite"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+<script src="{{ url_for('static', filename='js/camera.js') }}"></script>
+<script src="{{ url_for('static', filename='js/collection.js') }}"></script>
+<script src="{{ url_for('static', filename='js/dataset.js') }}"></script>
+<script src="{{ url_for('static', filename='js/training.js') }}"></script>
+<script src="{{ url_for('static', filename='js/recognition.js') }}"></script>
+<script>DV.start();</script>
+</body>
+</html>
